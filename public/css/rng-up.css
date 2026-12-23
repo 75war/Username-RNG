@@ -1,0 +1,35 @@
+/* Upgrade tree, titles, the x Luck tag and the bigger tab bar. Loads after rng.css. */
+.rng-luck span+span{display:none}
+.rng-luck-tag{align-self:center;padding:.5rem 1.2rem;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface-2);color:#fff;font:900 var(--fs-md)/1 var(--font);cursor:pointer}
+.rng-luck-tag.hot{background:linear-gradient(90deg,#ffe27a,#fff,#ffe27a);color:#000}
+.rng-quick{display:flex;gap:.5rem}
+.rng-quick .btn{flex:1}
+#rng-title-badge{padding:.25rem .7rem;border:1px solid #ffe27a;border-radius:999px;background:transparent;color:#ffe27a;font:800 var(--fs-xs)/1.2 var(--font);cursor:pointer}
+html.rng #rng-app:not([data-tab=up]) .rng-uppane,html.rng #rng-app:not([data-tab=titles]) .rng-titlepane{display:none}
+.rng-tree,.rng-branch{display:flex;flex-direction:column;gap:.6rem}
+.rng-tree{gap:1.25rem}
+.rng-branch h3{margin:0;text-align:center}
+.rng-node{position:relative;display:flex;flex-direction:column;gap:.4rem;padding:.8rem 1rem;border:1px solid var(--border-strong);border-radius:1.4rem;background:var(--surface-2);font-size:var(--fs-sm)}
+.rng-node+.rng-node{margin-top:.6rem}
+.rng-node+.rng-node::before{content:"";position:absolute;left:50%;bottom:100%;height:1.25rem;border-left:2px solid var(--border-strong)}
+.rng-node.locked{opacity:.5}
+.rng-node.maxed{border-color:#ffe27a}
+.rng-node .muted{font-size:var(--fs-xs)}
+.rng-node .rng-meter{background:var(--border-strong)}
+.rng-node-btns{display:flex;gap:.4rem}
+.rng-node-btns .btn{flex:1}
+.rng-ware.equipped{border-color:#ffe27a}
+
+/* every tab button shows at once: a grid on phones, one row on desktop */
+html.rng .rng-tabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;width:min(28rem,calc(100vw - 1rem));border-radius:1.6rem}
+html.rng .rng-tabs button{min-width:0;padding:.7rem .2rem}
+html.rng .rng-page{padding-bottom:13rem}
+html.rng .rng-toast{bottom:11.5rem}
+@media (min-width:62rem){
+html.rng .rng-page{padding-bottom:8rem}
+html.rng .rng-tabs{display:flex;width:max-content;max-width:calc(100vw - 1rem);padding:.5rem;border-radius:999px}
+html.rng .rng-tabs button{flex:0 0 auto;padding:1.05rem 1.1rem;font-size:var(--fs-sm)}
+html.rng .rng-toast{bottom:7rem}
+html.rng .rng-tree{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;align-items:start}
+}
+@media (min-width:62rem) and (max-width:74rem){html.rng .rng-tabs button{padding:1rem .65rem;font-size:var(--fs-xs)}}

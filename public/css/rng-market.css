@@ -1,0 +1,16 @@
+/* The global name market on /rng */
+html.rng #rng-app:not([data-tab=market]) .rng-market{display:none}
+.rng-mk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.rng-mk-bar .rng-input{flex:1 1 9rem}
+.rng-mk-select{flex:1 1 8rem;min-width:0;min-height:2.5rem;padding:0 .8rem;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface-2);color:var(--text);font:600 var(--fs-xs)/1.2 var(--font);cursor:pointer}
+.rng-mk-grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}
+.rng-mk-card{display:flex;flex-direction:column;align-items:center;gap:.4rem;min-width:0;padding:.85rem .6rem;border:1px solid var(--border);border-radius:1.4rem;background:var(--surface);text-align:center}
+.rng-mk-card .ntag{max-width:100%}
+.rng-mk-card .muted{font-size:var(--fs-xs);max-width:100%;overflow-wrap:anywhere}
+.rng-mk-price{font:800 var(--fs-md)/1.2 var(--mono)}
+.rng-mk-card .btn{width:100%;margin-top:auto}
+.rng-mk-pages{display:flex;justify-content:center;align-items:center;gap:.75rem;margin:.9rem 0}
+.rng-mk-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;margin-bottom:.4rem;border-radius:1.2rem;background:var(--surface)}
+.rng-mk-pick{max-height:45vh;overflow-y:auto;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr))}
+/* no pity guarantee anymore, so its counters and summary line are hidden */
+.rng-pity,#rng-stats{display:none}

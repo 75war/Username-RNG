@@ -1,0 +1,75 @@
+/* Rewards panel, live pulls, and the speed fixes. Loads after every other rng stylesheet. */
+.rl{display:flex;flex-direction:column;gap:.75rem}
+.rl[hidden],.rl-share[hidden]{display:none}
+.rl-card{display:flex;flex-direction:column;gap:.6rem;padding:1rem;border:1px solid var(--border);border-radius:1.6rem;background:var(--surface)}
+.rl-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.rl-head .muted{font-size:var(--fs-xs)}
+.rl-combo{padding:.65rem 1rem;border-radius:999px;background:var(--surface-2);color:var(--text-3);text-align:center;font-size:var(--fs-xs);font-weight:700}
+.rl-combo.hot{background:linear-gradient(90deg,#ff7a1a,#ffd166);color:#160a00;font-size:var(--fs-sm)}
+.rl-days{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.rl-day{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem 0;border:1px solid transparent;border-radius:.8rem;background:var(--surface-2);font-size:.68rem;color:var(--text-3)}
+.rl-day b{color:var(--text);font-size:.75rem}
+.rl-day.got{background:#fff;color:#444}.rl-day.got b{color:#000}
+.rl-day.now{border-color:#ffd166;color:#ffd166}
+.rl-chest{flex-direction:row;align-items:center;justify-content:space-between}
+.rl-chest .rl-head{flex-direction:column;gap:.15rem}
+.rl-mission{display:flex;align-items:center;gap:.75rem;font-size:var(--fs-sm)}
+.rl-mtext{display:flex;flex:1;flex-direction:column;gap:.25rem;min-width:0}
+.rl-mtext .muted{font-size:var(--fs-xs)}
+.rl-mission.done{opacity:.5}
+.rl-pull{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem .75rem;border-radius:.9rem;background:var(--surface-2);color:var(--text-2);text-decoration:none;font-size:var(--fs-sm);content-visibility:auto;contain-intrinsic-size:auto 2.4rem}
+.rl-pull .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-share{align-self:center}
+.rng-tabs button{position:relative}
+.rng-tabs button.rl-dot::after{content:"";position:absolute;top:.3rem;right:.5rem;width:.5rem;height:.5rem;border-radius:50%;background:#ff3b52}
+
+/* ---------- speed. A live blur behind the tab bar is redrawn on every scroll frame, so it is now a solid bar. */
+html.rng .rng-tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1c1c1c}
+/* moving gradients and turning borders repaint every frame: keep them on the big card, hold them still in long lists */
+html.rng .rng-list .ntag,html.rng .rng-list .ntag *,html.rng .rng-list .ntag *::after,
+html.rng .rng-picker .ntag,html.rng .rng-picker .ntag *,html.rng .rng-picker .ntag *::after,
+html.rng #rng-ranks .ntag,html.rng #rng-ranks .ntag *,html.rng #rng-ranks .ntag *::after,
+html.rng .rng-names .gn,html.rng .rng-live .gn,html.rng .rl .gn,html.rng .rng-names>span.t6,html.rng .rng-names>span.t7{animation:none}
+html.rng .rng-slot,html.rng .rng-rank{content-visibility:auto;contain-intrinsic-size:auto 5.5rem}
+html.rng .rng-slot{overflow:visible}
+html.rng .rng-card{contain:layout style}
+html.rng .rng-card.done.t6,html.rng .rng-card.lucky.done.t6{animation:rngslide 12s linear infinite,rngturn 8s linear infinite;box-shadow:0 0 40px -10px var(--glow)}
+html.rng .rng-card.done.t7,html.rng .rng-card.lucky.done.t7{animation:none;box-shadow:0 0 50px -8px var(--f2)}
+
+/* Low effects: no looping decoration on the game page. The reels and cutscenes still play. */
+html.rng-lite .rng-page *,html.rng-lite .rng-page *::before,html.rng-lite .rng-page *::after{animation:none!important}
+html.rng-lite .rng-page .rng-card::before,html.rng-lite .rng-fx{display:none}
+
+/* ---------- smoother gradients. More color stops and soft fades, so there are no hard bands or edges.
+   Looping fills start and end on the same color, so the movement has no seam. */
+.gn2{background-image:linear-gradient(90deg,#1f6bff,#2b80ff,#409eff,#5cc8ff,#85d7ff,#b5e8ff,#85d7ff,#5cc8ff,#409eff,#2b80ff,#1f6bff)}
+.gn3{background-image:linear-gradient(90deg,#7b2ff7,#8a40fa,#9d55fd,#b36bff,#cd9dff,#e8d2ff,#cd9dff,#b36bff,#9d55fd,#8a40fa,#7b2ff7)}
+.gn4{background-image:linear-gradient(90deg,#f5a300,#f9b514,#fcc729,#ffd83d,#ffe776,#fff6b0,#ffe776,#ffd83d,#fcc729,#f9b514,#f5a300)}
+.gn5{background-image:linear-gradient(90deg,#d60019,#e4142b,#f2273d,#ff3b4e,#ff6a79,#ff9aa4,#ff6a79,#ff3b4e,#f2273d,#e4142b,#d60019)}
+
+/* a finished roll washes the card in its rarity color */
+html.rng .rng-card.done.t1{--wash:74,222,154}
+html.rng .rng-card.done.t2{--wash:90,169,255}
+html.rng .rng-card.done.t3{--wash:185,138,255}
+html.rng .rng-card.done.t4{--wash:255,200,61}
+html.rng .rng-card.done.t5{--wash:255,59,78}
+html.rng .rng-card.done.t1:not(.lucky),html.rng .rng-card.done.t2:not(.lucky),html.rng .rng-card.done.t3:not(.lucky),
+html.rng .rng-card.done.t4:not(.lucky),html.rng .rng-card.done.t5:not(.lucky){
+  border-color:rgba(var(--wash),.5);box-shadow:0 0 70px -24px rgba(var(--wash),.75),inset 0 1px 0 #ffffff14;
+  background:radial-gradient(130% 90% at 50% 0,rgba(var(--wash),.3),rgba(var(--wash),.23) 18%,rgba(var(--wash),.15) 36%,rgba(var(--wash),.08) 54%,rgba(var(--wash),.03) 72%,rgba(var(--wash),0) 90%),linear-gradient(180deg,#171717,#131313 40%,#0e0e0e)}
+
+/* resting card, panels, buttons, bars */
+html.rng .rng-card:not(.done):not(.lucky){background:radial-gradient(130% 90% at 50% 0,#202020,#1c1c1c 18%,#171717 38%,#121212 60%,#0f0f0f 80%,#0e0e0e)}
+html.rng .rl-card{background:linear-gradient(180deg,#181818,#151515 30%,#121212 65%,#101010)}
+html.rng .rng-actions .btn.lg:not(.plain){background:linear-gradient(180deg,#fff,#f8f8f8 35%,#ececec 70%,#dedede)}
+html.rng .rng-meter i{background:linear-gradient(90deg,#8a8a8a,#a5a5a5 25%,#c4c4c4 50%,#e2e2e2 75%,#fff)}
+html.rng .rl-combo.hot{background:linear-gradient(90deg,#ff7a1a,#ff8b29,#ff9d38,#ffaf47,#ffc056,#ffd166)}
+
+/* blend in a color space that keeps the middle of a fade bright, where the browser can */
+@supports (background:linear-gradient(in oklab,red,blue)){
+  .gn2{background-image:linear-gradient(90deg in oklab,#1f6bff,#5cc8ff 25%,#b5e8ff 50%,#5cc8ff 75%,#1f6bff)}
+  .gn3{background-image:linear-gradient(90deg in oklab,#7b2ff7,#b36bff 25%,#e8d2ff 50%,#b36bff 75%,#7b2ff7)}
+  .gn4{background-image:linear-gradient(90deg in oklab,#f5a300,#ffd83d 25%,#fff6b0 50%,#ffd83d 75%,#f5a300)}
+  .gn5{background-image:linear-gradient(90deg in oklab,#d60019,#ff3b4e 25%,#ff9aa4 50%,#ff3b4e 75%,#d60019)}
+  html.rng .rl-combo.hot{background:linear-gradient(90deg in oklab,#ff7a1a,#ffd166)}
+}

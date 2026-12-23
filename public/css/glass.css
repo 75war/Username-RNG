@@ -1,0 +1,181 @@
+/* Flick liquid glass. Loaded after every other stylesheet, so it only re-skins surfaces: no layout, no sizes, no copy.
+   Delete this file and its <link> and the site is exactly what it was before.
+
+   Layers, each one works without the one before it:
+   1. Glass look (every browser): translucent tint, a brighter top, curved light along the top left and bottom right edges,
+      a hairline, an inner glow and a soft drop shadow. The page behind is blurred, saturated and a touch brighter.
+   2. A living backdrop: soft colour fields and a faint dot grid are fixed behind the page, so the glass has something to carry.
+   3. Pointer light: a soft light follows the pointer across the card (glass.js sets --lx and --ly).
+   4. Real refraction (Chromium, glass.js): the rim of each big card bends what is behind it like the edge of a lens, with a little
+      colour split and a specular highlight. Everything else keeps layers 1 to 3. */
+
+/* ---------- tokens ---------- */
+@property --gx-hot{syntax:'<number>';inherits:false;initial-value:0}
+:root{
+  --gx-tint:rgba(33,22,23,.5);
+  --gx-top:rgba(255,255,255,.1);
+  --gx-bd:rgba(255,255,255,.15);
+  --gx-line:rgba(0,0,0,.4);
+  --gx-hl1:rgba(255,255,255,.55);
+  --gx-hl2:rgba(255,255,255,.2);
+  --gx-glow:rgba(255,255,255,.055);
+  --gx-shade:rgba(0,0,0,.72);
+  --gx-lit:.2;
+  --gx-field:rgba(255,255,255,.06);
+  --gx-ctl:rgba(255,255,255,.07);
+  --gx-ctl-hi:rgba(255,255,255,.14);
+  --gx-dot:rgba(255,255,255,.12);
+  --gx-x:linear-gradient(transparent,transparent);
+  --gx-blur:blur(20px) saturate(1.7) brightness(1.08);
+}
+
+/* ---------- living backdrop (fixed, still, so the glass never has to repaint) ---------- */
+/* sized to the tallest the phone screen gets (toolbars hidden) and pinned to the top, so the colour reaches under the bottom bar and does not slide when the bar shrinks or grows */
+/* stops 6px short of the bottom of the screen: iOS Safari tints its floating bottom bar from any fixed layer that touches the bottom edge, which showed up as dark smudges on the bar's buttons */
+body::before,body::after{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:calc(100vh - 6px);height:calc(100svh - 6px);pointer-events:none}
+body::before{z-index:-2;
+  background:
+    radial-gradient(46rem 34rem at 4% -2%,color-mix(in srgb,var(--glow-a) 30%,transparent),transparent 66%),
+    radial-gradient(44rem 36rem at 102% 12%,color-mix(in srgb,var(--glow-c) 26%,transparent),transparent 64%),
+    radial-gradient(54rem 38rem at 76% 104%,color-mix(in srgb,var(--glow-b) 22%,transparent),transparent 66%),
+    radial-gradient(38rem 30rem at -4% 76%,color-mix(in srgb,var(--glow-c) 17%,transparent),transparent 64%)}
+:root[data-theme=flick] body::before{
+  background:
+    radial-gradient(46rem 34rem at 4% -2%,color-mix(in srgb,var(--glow-a) 20%,transparent),transparent 66%),
+    radial-gradient(44rem 36rem at 102% 12%,color-mix(in srgb,var(--glow-c) 24%,transparent),transparent 64%),
+    radial-gradient(54rem 38rem at 76% 104%,color-mix(in srgb,var(--glow-b) 17%,transparent),transparent 66%),
+    radial-gradient(38rem 30rem at -4% 76%,color-mix(in srgb,var(--glow-c) 16%,transparent),transparent 64%)}
+/* the dots are what the lens bends at a card's edge, so the refraction is easy to see */
+body::after{z-index:-1;background-image:radial-gradient(var(--gx-dot) 1.1px,transparent 1.7px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(130% 100% at 50% 30%,#000000 20%,transparent 88%);mask-image:radial-gradient(130% 100% at 50% 30%,#000000 20%,transparent 88%)}
+
+/* ---------- big cards: glass with a blurred backdrop (and a lens on Chromium) ---------- */
+:is(.feat,.live,.num,.tile,.banner,.tldr,.chart-box,.pager,.steps>li,.cards-2 .card,.card,.glass,.st-bars,.err-panel,.dmain .hero,.srv,.kpi,.chat,.side){
+  background:
+    radial-gradient(15rem circle at var(--lx,50%) var(--ly,0%),rgba(255,255,255,calc(var(--gx-hot) * var(--gx-lit))),transparent 70%),
+    linear-gradient(180deg,var(--gx-top),transparent 46%),
+    var(--gx-x),
+    var(--gx-tint);
+  border-color:var(--gx-bd);
+  -webkit-backdrop-filter:var(--gx-blur);backdrop-filter:var(--gx-blur);
+  box-shadow:
+    inset 1.5px 1.5px 0 -.5px var(--gx-hl1),
+    inset -1.5px -1.5px 0 -.5px var(--gx-hl2),
+    inset 0 0 0 1px var(--gx-line),
+    inset 0 0 30px var(--gx-glow),
+    0 20px 42px -18px var(--gx-shade),
+    0 2px 8px -2px rgba(39,25,27,.08);
+  transition:--gx-hot .45s ease,border-color var(--t),box-shadow var(--t),transform var(--t) var(--ease),background-color var(--t);
+}
+:is(.feat,.live,.num,.tile,.banner,.tldr,.chart-box,.pager,.steps>li,.cards-2 .card,.card,.glass,.st-bars,.err-panel,.dmain .hero,.srv,.kpi,.chat,.side):hover{--gx-hot:1}
+.feat:hover,.srv:hover,.kpi:hover{border-color:var(--gx-bd);
+  box-shadow:
+    inset 1.5px 1.5px 0 -.5px var(--gx-hl1),
+    inset -1.5px -1.5px 0 -.5px var(--gx-hl2),
+    inset 0 0 0 1px var(--gx-line),
+    inset 0 0 34px var(--gx-glow),
+    0 28px 52px -18px var(--gx-shade),
+    0 4px 12px -2px rgba(39,25,27,.1)}
+.m-on .feat[data-m-focus].m-done{transition:--gx-hot .45s ease,border-color var(--t),box-shadow var(--t),transform var(--t) var(--ease),opacity .3s ease,filter .3s ease,scale .3s var(--ease)}
+/* a card the lens is on shows more of what is behind it */
+.gx-lens{--gx-tint:rgba(255,255,255,.34)}
+:root[data-theme=flick] .gx-lens{--gx-tint:rgba(35,29,30,.3)}
+
+/* tinted variants keep their meaning */
+.num.lead-num{--gx-x:linear-gradient(160deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%)}
+.banner[data-state=ok]{--gx-x:linear-gradient(120deg,transparent 10%,var(--good-soft));border-color:color-mix(in srgb,var(--good-fill) 45%,var(--gx-bd))}
+.banner[data-state=warn]{--gx-x:linear-gradient(120deg,transparent 10%,var(--warn-soft));border-color:color-mix(in srgb,var(--warn-fill) 50%,var(--gx-bd))}
+.banner[data-state=down]{--gx-x:linear-gradient(120deg,transparent 10%,var(--bad-soft));border-color:color-mix(in srgb,var(--bad-fill) 50%,var(--gx-bd))}
+.card.locked{--gx-x:linear-gradient(transparent,transparent);border-style:dashed;border-color:var(--border-strong)}
+.pager-bar{background:linear-gradient(180deg,var(--gx-top),transparent),var(--gx-ctl);border-bottom-color:var(--gx-line)}
+.steps>li::before{background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)}
+.chart-box .dot{stroke:var(--gx-tint)}
+
+/* ---------- rows and panels: same glass, no blur of their own (there can be hundreds of them) ---------- */
+:is(.cmd,.faq details,.toc-m,.outages li,.fd,.mods a,.ts-row,.ic-fxc,.ic-layer,.days,.days-foot,.defs,.terms-table,.pick,.ic-icons,.aix-comp,.callout,.empty-state,.empty,li.soft,.lead){
+  background:linear-gradient(180deg,var(--gx-top),transparent 55%),var(--gx-ctl);
+  border-color:var(--gx-bd);
+  box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line),0 10px 24px -14px var(--gx-shade);
+}
+.empty-state,.empty,li.soft{border-style:dashed;border-color:var(--border-strong);box-shadow:none}
+.callout{background:linear-gradient(180deg,var(--gx-top),transparent 55%),var(--accent-soft)}
+.cmd:hover{border-color:var(--gx-bd);background:linear-gradient(180deg,var(--gx-top),transparent 55%),var(--gx-ctl-hi)}
+.cmd[open]{box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line),0 18px 36px -16px var(--gx-shade)}
+.cmd:target{border-color:var(--accent);box-shadow:var(--ring)}
+.cmd-body,.defs th,.defs td,.defs tr{border-color:var(--gx-line)}
+.defs thead th{background:var(--gx-ctl)}
+.fd a:hover,.mods a:hover,.fd a:focus-visible{background:var(--gx-ctl-hi)}
+.days-foot{box-shadow:inset 1.5px -1.5px 0 -.5px var(--gx-hl2),inset 0 0 0 1px var(--gx-line)}
+
+/* ---------- controls ---------- */
+.btn:not(.plain):not(.ghost):not(.danger){
+  background-image:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 58%);
+  box-shadow:0 10px 24px -10px color-mix(in srgb,var(--accent) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.14),inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.45);
+  transition:background-color var(--t-fast),transform var(--t-fast) var(--ease),box-shadow var(--t-fast)}
+.btn:not(.plain):not(.ghost):not(.danger):hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px color-mix(in srgb,var(--accent) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.16),inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.5)}
+.btn:not(.plain):not(.ghost):not(.danger):active{transform:translateY(1px) scale(.985)}
+:is(.btn.plain,.btn.ghost,.icon-btn,.chip-link,.chips button,.chip,.seg,.ic-seg,.ic-style,.ic-shape,.ic-grad,.ic-cell,.tools button,.emojibtn,.swatch,.aix-ghost,.aix-sug button,.pager-bar button,.badge.dm){
+  background:linear-gradient(180deg,var(--gx-top),transparent 62%),var(--gx-ctl);
+  border-color:var(--gx-bd);
+  box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line),0 6px 14px -8px var(--gx-shade)}
+/* the wrapped metric tabs are only a row holder, never a pill of their own */
+.seg.seg.wrap{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn.ghost{box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line)}
+:is(.btn.plain,.btn.ghost,.icon-btn,.chip-link,.chips button,.chip,.ic-style,.ic-shape,.ic-grad,.ic-cell,.tools button,.emojibtn,.aix-ghost,.aix-sug button,.pager-bar button):hover:not(:disabled){
+  background:linear-gradient(180deg,var(--gx-top),transparent 62%),var(--gx-ctl-hi);border-color:var(--gx-bd);color:var(--text)}
+.chips button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),var(--text);color:var(--bg);border-color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px var(--gx-shade)}
+.pager-bar button:hover:not(:disabled){background:var(--text);color:var(--bg)}
+.ic-tabs button[aria-selected=true]{background:var(--gx-ctl-hi)}
+.badge:not(.new){background:linear-gradient(180deg,var(--gx-top),transparent 62%),var(--gx-ctl);border-color:var(--gx-bd);box-shadow:inset 1px 1px 0 -.5px var(--gx-hl1)}
+.new,.badge.new{background-image:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -4px color-mix(in srgb,var(--accent) 70%,transparent)}
+input[type=search],input[type=text],input[type=number],textarea,select,.ts-two input[type=datetime-local],.ts-two select{
+  background:var(--gx-field);border-color:var(--gx-bd);
+  box-shadow:inset 0 2px 5px -2px rgba(43,28,30,.16),inset 0 1px 0 var(--gx-hl2),0 6px 16px -10px var(--gx-shade)}
+:root[data-theme=flick] :is(input[type=search],input[type=text],input[type=number],textarea,select){box-shadow:inset 0 2px 6px -2px rgba(0,0,0,.6),inset 0 1px 0 var(--gx-hl2),0 6px 16px -10px var(--gx-shade)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);box-shadow:var(--ring),inset 0 2px 5px -2px rgba(43,28,30,.14)}
+kbd{background:linear-gradient(180deg,var(--gx-top),transparent),var(--gx-ctl);border-color:var(--gx-bd);box-shadow:inset 1px 1px 0 -.5px var(--gx-hl1)}
+code{background:var(--gx-ctl);border-color:var(--gx-line)}
+
+/* ---------- bars: toolbar and footer ---------- */
+.toolbar{
+  background:linear-gradient(180deg,var(--gx-top),transparent 70%),var(--gx-tint);
+  border-bottom-color:var(--gx-bd);
+  -webkit-backdrop-filter:blur(24px) saturate(1.9) brightness(1.05);backdrop-filter:blur(24px) saturate(1.9) brightness(1.05);
+  box-shadow:inset 0 -1px 0 var(--gx-line),inset 0 1px 0 var(--gx-hl2),0 18px 34px -22px var(--gx-shade)}
+.foot{
+  background:linear-gradient(180deg,var(--gx-top),transparent 40%),var(--gx-tint);
+  border-top-color:var(--gx-bd);
+  -webkit-backdrop-filter:blur(24px) saturate(1.8) brightness(1.04);backdrop-filter:blur(24px) saturate(1.8) brightness(1.04);
+  box-shadow:inset 0 1px 0 var(--gx-hl1),0 -18px 40px -26px var(--gx-shade)}
+.foot-note{border-top-color:var(--gx-line)}
+.toc{border-left-color:var(--gx-line)}
+
+/* ---------- closing card keeps its liquid background, gains the glass edge ---------- */
+.cta-panel{border-color:var(--gx-bd);box-shadow:var(--shadow-2),inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset -1.5px -1.5px 0 -.5px var(--gx-hl2),inset 0 0 0 1px var(--gx-line),inset 0 0 40px var(--gx-glow)}
+:root[data-theme=flick] .cta-panel{border-color:color-mix(in srgb,var(--glow-c) 38%,var(--gx-bd))}
+.cta-liquid{background:linear-gradient(165deg,color-mix(in srgb,var(--glow-c) 10%,transparent),color-mix(in srgb,var(--glow-a) 12%,transparent)),var(--gx-tint)}
+:root[data-theme=flick] .cta-liquid{background:linear-gradient(165deg,#171112,#0d0a0b 55%,#120c10)}
+
+/* the AI panel on the dashboard */
+.aix-hero{border-color:color-mix(in srgb,var(--glow-b) 30%,var(--gx-bd));box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line),0 20px 42px -20px var(--gx-shade)}
+.pop,.tip{background:linear-gradient(180deg,var(--gx-top),transparent 50%),var(--gx-tint);border-color:var(--gx-bd);-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);box-shadow:inset 1.5px 1.5px 0 -.5px var(--gx-hl1),inset 0 0 0 1px var(--gx-line),0 24px 48px -16px var(--gx-shade)}
+.toast{background:color-mix(in srgb,var(--text) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 36px -14px var(--gx-shade)}
+
+/* ---------- fallbacks ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--gx-tint:rgba(255,255,255,.84);--gx-ctl:rgba(255,255,255,.8)}
+  :root[data-theme=flick]{--gx-tint:rgba(28,23,24,.92);--gx-ctl:rgba(255,255,255,.1)}
+}
+@media (prefers-contrast:more){
+  :root{--gx-tint:var(--surface);--gx-ctl:var(--surface);--gx-field:var(--surface);--gx-bd:var(--border-strong);--gx-top:transparent}
+  :root[data-theme=flick]{--gx-tint:var(--surface);--gx-ctl:var(--surface);--gx-field:var(--surface);--gx-bd:var(--border-strong)}
+  body::after{display:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root,:root[data-theme=flick]{--gx-tint:var(--surface);--gx-ctl:var(--surface);--gx-field:var(--surface);--gx-top:transparent;--gx-blur:none}
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  body::before,body::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){:is(.feat,.live,.num,.tile,.banner,.card,.glass,.srv,.kpi){transition:none}}
+@media (max-width:640px){body::after{background-size:20px 20px}}
+@media print{body::before,body::after{display:none}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}}

@@ -1,0 +1,42 @@
+/* Username nametags. Every rarity has its own colors; the Original copy gets a turning border, a glow and a shine in those colors. */
+@property --tag-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ntag{--a:#8b93a5;--b:#c3cad8;--ink:#e8ecf4;--bg1:#171a21;--bg2:#101217;position:relative;display:inline-flex;max-width:100%;padding:2px;border-radius:.85rem;background:var(--a);isolation:isolate;text-decoration:none;font:800 1rem/1.2 var(--mono,monospace)}
+.ntag-in{position:relative;overflow:hidden;display:block;flex:1;min-width:0;padding:.55rem .8rem;border-radius:calc(.85rem - 2px);background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);text-align:center;white-space:nowrap;text-overflow:ellipsis}
+.ntag-in i{font-style:normal;opacity:.5}
+.ntag.big{font-size:clamp(1.6rem,8vw,2.8rem);border-radius:1.4rem;padding:3px}
+.ntag.big .ntag-in{padding:.8em 1em;border-radius:calc(1.4rem - 3px)}
+.nt1{--a:#1f9d5c;--b:#7dffb6;--ink:#a8ffd0;--bg1:#0f2418;--bg2:#0a140f}
+.nt2{--a:#1f6bff;--b:#8fd6ff;--ink:#bfe4ff;--bg1:#0f1d38;--bg2:#0a1020}
+.nt3{--a:#7b2ff7;--b:#d9b3ff;--ink:#e6d0ff;--bg1:#1f1038;--bg2:#120a20}
+.nt4{--a:#e8b93e;--b:#fff1bd;--ink:#fff3c4;--bg1:#3a2e0c;--bg2:#1c1606}
+.nt5{--a:#7a0012;--b:#ff6b7d;--ink:#ffc0c8;--bg1:#35040b;--bg2:#150103;box-shadow:0 0 14px -4px #ff3b52}
+.nt6{--a:#111;--b:#fff;--ink:#fff;--bg1:#222;--bg2:#000;box-shadow:0 0 16px -4px #fff}
+.ntag.orig{background:conic-gradient(from var(--tag-a),var(--a),var(--b),#fff,var(--b),var(--a),var(--b),#fff,var(--b),var(--a));animation:tagturn 3.2s linear infinite,tagglow 2.4s ease-in-out infinite}
+.ntag.orig .ntag-in::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-160%) skewX(-18deg);animation:tagshine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes tagturn{to{--tag-a:360deg}}
+@keyframes tagglow{0%,100%{box-shadow:0 0 10px -3px var(--b)}50%{box-shadow:0 0 24px -2px var(--b)}}
+@keyframes tagshine{55%,100%{transform:translateX(420%) skewX(-18deg)}}
+/* mutations color the letters */
+.ntag.mut b{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagflow 2.5s linear infinite}
+.ntag.m1 b{background-image:linear-gradient(90deg,#c98a00,#ffe566,#fffbe0,#ffe566,#c98a00)}
+.ntag.m2 b{background-image:linear-gradient(90deg,#4fc3ff,#d8f6ff,#fff,#d8f6ff,#4fc3ff)}
+.ntag.m3 b{background-image:linear-gradient(90deg,#3bd100,#d6ff3d,#7dff5a,#d6ff3d,#3bd100)}
+.ntag.m4 b{background-image:linear-gradient(90deg,#6c5b91,#b9a6e8,#2b2240,#b9a6e8,#6c5b91)}
+.ntag.m5 b{background-image:linear-gradient(90deg,#ff4d5e,#ffc14d,#5dff8f,#4dc3ff,#c46bff,#ff4d5e)}
+.ntag.m6 b{background-image:linear-gradient(90deg,#3a2bff,#ff5edb,#fff,#4de8ff,#3a2bff)}
+.ntag.m6 .ntag-in{background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 65%,#fff,transparent),radial-gradient(1px 1px at 85% 20%,#fff,transparent),linear-gradient(160deg,#170b3a,#05020f)}
+@keyframes tagflow{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.ntag,.ntag b,.ntag .ntag-in::after{animation:none!important}}
+
+/* APEX nametags burn from the bottom up */
+.nt7{--a:#ff6a00;--b:#ffd166;--ink:#fff;--f1:#ffd166;--f2:#ff6a00;--f3:#8f1500;background:linear-gradient(0deg,var(--f3),var(--f2),var(--f1));animation:tagfire 1.5s ease-in-out infinite}
+.ntag.apx-kelex{--f1:#b8f4ff;--f2:#2f8bff;--f3:#3a0f8f}
+.ntag.apx-flick{--f1:#ffb3bc;--f2:#ff1f3d;--f3:#5c0010}
+.nt7 .ntag-in{background:radial-gradient(60% 95% at 25% 115%,var(--f2),transparent 70%),radial-gradient(55% 80% at 75% 115%,var(--f1),transparent 65%),radial-gradient(120% 90% at 50% 120%,var(--f3),#0c0402 80%);text-shadow:0 1px 3px #000,0 -2px 10px var(--f2)}
+@keyframes tagfire{0%,100%{box-shadow:0 -3px 12px -3px var(--f2)}35%{box-shadow:0 -8px 22px -2px var(--f2)}70%{box-shadow:0 -4px 16px -4px var(--f1)}}
+/* the ORIGINAL tag: dark purple, glowing, sits on the top edge of the nametag */
+.ntag.orig{margin-top:.65em;background:conic-gradient(from var(--tag-a),#1c0533,#6d28d9,#c4a1ff,#6d28d9,#1c0533,#6d28d9,#c4a1ff,#6d28d9,#1c0533);animation:tagturn 3.2s linear infinite,origglow 2.4s ease-in-out infinite}
+.orig-chip{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-55%);padding:.28em .75em;border:1px solid #a87bff;border-radius:99px;background:linear-gradient(100deg,#160329,#4c1394 35%,#7c3aed 50%,#4c1394 65%,#160329) 0 0/200% 100%;color:#f1e8ff;font:900 max(.5rem,.5em)/1 var(--font,sans-serif);font-style:normal;letter-spacing:.16em;white-space:nowrap;box-shadow:0 0 10px 1px #7c3aed;animation:origsheen 3s linear infinite}
+@keyframes origglow{0%,100%{box-shadow:0 0 10px -2px #7c3aed}50%{box-shadow:0 0 26px 0 #8b5cf6}}
+@keyframes origsheen{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.ntag,.orig-chip{animation:none!important}}

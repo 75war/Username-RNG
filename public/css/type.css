@@ -1,0 +1,26 @@
+/* Site wide type. Loaded last on every page so it wins over the older per page font rules.
+   Titles, headings and subheadings: Chillax. Descriptions and everything else: DM Sans.
+   The "Flick" name in the top menu and the footer: Chillax Bold with a little extra weight. Code stays in JetBrains Mono. */
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-wght-normal.woff) format("woff");font-weight:100 1000;font-display:swap}
+
+:root{
+  --font:"DM Sans","Schibsted Grotesk","Schibsted Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Chillax","DM Sans","Schibsted Grotesk","Schibsted Fallback",system-ui,sans-serif;
+}
+
+/* descriptions and all normal text: DM Sans (code and numbers that use the mono font keep it) */
+html,body,button,input,select,textarea{font-family:var(--font)}
+.nav,.nav-links a,.btn,.lede,p,li,label,small,summary,td,th,.crumb,.foot li a,.foot-note{font-family:var(--font)}
+code,kbd,.mono,.cmd-name,.tbl td:last-child,.tbl th:last-child,.kv b,.mini-stats b,.hex,.heat .hh,.heat .hd{font-family:var(--mono)}
+
+/* titles, headings and subheadings: Chillax. The fake Discord preview in the welcome editor keeps Discord's own look. */
+:is(h1,h2,h3,h4,h5,h6,.pl-name,.dial-name,.side-head,.tile b,.kpi b,.wd-ptitle b,.ic-how-list>li>b:first-child,.ts-title h1):not(.wd-stage *){font-family:var(--font-head);font-optical-sizing:auto}
+h1{font-weight:700;letter-spacing:-.02em}
+h2{font-weight:600;letter-spacing:-.015em}
+h3{font-weight:600;letter-spacing:-.005em}
+h4,h5,h6{font-weight:600;letter-spacing:0}
+:where(.tile b,.kpi b){font-weight:600;letter-spacing:-.02em}
+
+/* the Flick name: Chillax Bold, pushed a little heavier with a thin outline in the same colour so it stays one of a kind */
+.brand{font-family:"Chillax","DM Sans",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:1.65rem;letter-spacing:-.025em;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill}
+.foot .brand{font-size:1.65rem}

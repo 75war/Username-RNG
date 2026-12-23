@@ -1,0 +1,113 @@
+/* Flick theme: a winter night. This is the only theme, there is no light or dark switch.
+   Loaded last on every page. The palette itself lives in site.css (the tokens), this file adds the sky and the feature section.
+   Delete this file and features.js and you are left with the plain night palette. */
+
+:root{color-scheme:dark}
+::selection{background:var(--ice);color:#150c0d}
+
+/* ---------- the sky: cold blue, with the torch's glow low in one corner ---------- */
+:root[data-theme=flick] body::before{
+  background:
+    radial-gradient(52rem 34rem at 4% -4%,rgba(202,25,40,.19),transparent 66%),
+    radial-gradient(48rem 40rem at 102% 6%,rgba(217,101,117,.22),transparent 64%),
+    radial-gradient(60rem 40rem at 70% 108%,rgba(218,138,149,.15),transparent 66%),
+    radial-gradient(38rem 30rem at -6% 78%,rgba(217,101,117,.12),transparent 64%)}
+:root{
+  --gx-tint:rgba(29,18,20,.52);
+  --gx-bd:rgba(225,198,202,.17);
+  --gx-hl1:rgba(244,235,237,.5);
+  --gx-hl2:rgba(225,198,202,.2);
+  --gx-glow:rgba(225,198,202,.055);
+  --gx-dot:rgba(225,198,202,.1);
+}
+
+/* ---------- the feature section ---------- */
+.feats .section-head{margin-inline:auto;text-align:center}
+.feats .section-head h2,.feats .section-head p{margin-inline:auto}
+
+/* the dial: glossy tiles in a row. The one in the middle is big and lit, a light stroke runs once around it,
+   then the row glides over to the next one. The next feature waits on the left. */
+.dial{--tile:5.4rem;--step:7.2rem;--y1:5rem;--y2:5.6rem;--move:.9s;--lap:2.6s;
+  position:relative;max-width:46rem;margin:0 auto var(--sp-6);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000000 14%,#000000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000000 14%,#000000 86%,transparent)}
+.dial-track{position:relative;height:10.6rem}
+.dial-tile{position:absolute;left:50%;top:.5rem;z-index:calc(10 - var(--ad,0));width:var(--tile);height:var(--tile);margin-left:calc(var(--tile) / -2);padding:0;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.07);border-radius:1.6rem;cursor:pointer;color:rgba(236,226,228,.5);font:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 70%),var(--surface-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 .8rem 1.4rem -.8rem rgba(0,0,0,.8);
+  transform:translate3d(calc(var(--d,0) * var(--step)),var(--y,0),0) scale(var(--s,1));
+  opacity:var(--o,1);filter:blur(var(--bl,0px));
+  transition:transform var(--move) cubic-bezier(.65,0,.2,1),opacity var(--move) cubic-bezier(.65,0,.2,1),filter var(--move) ease,color .6s ease,border-color .6s ease,background .6s ease,box-shadow .6s ease;
+  -webkit-tap-highlight-color:transparent}
+.dial-tile svg{position:relative;width:42%;height:42%;fill:currentColor;stroke:none;overflow:visible}
+.dial-tile[data-ad="0"]{--y:0px;--s:1;--o:1;color:#ff7480;border-color:rgba(255,255,255,.09);
+  background:linear-gradient(160deg,rgba(227,28,45,.2),rgba(227,28,45,.04) 62%),var(--surface-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 3.4rem -.6rem rgba(227,28,45,.4),0 1.2rem 2rem -1rem #000000}
+.dial-tile[data-ad="1"]{--y:var(--y1);--s:.64;--o:1}
+.dial-tile[data-ad="2"]{--y:var(--y2);--s:.64;--o:.34;--bl:1.4px}
+.dial-tile:is([data-ad="3"],[data-ad="4"]){--y:var(--y2);--s:.6;--o:0;pointer-events:none}
+.dial-tile:focus-visible{outline:none;box-shadow:var(--ring),0 0 3rem -.5rem rgba(213,26,42,.5)}
+
+/* the stroke: a bright arc on the edge of the tile that goes once around, clockwise. It starts when the tile has arrived. */
+.dial-ring{position:absolute;inset:-1px;border-radius:inherit;padding:1.8px;overflow:hidden;pointer-events:none;opacity:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.dial-ring::before{content:"";position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg,rgba(255,92,106,0) 0 58%,rgba(255,92,106,.55) 84%,#ffd0d4 100%);
+  transform:rotate(-45deg);will-change:transform}
+.dial-tile[data-ad="0"] .dial-ring{opacity:1}
+.dial-tile[data-ad="0"] .dial-ring::before{animation:dial-lap var(--lap) cubic-bezier(.45,.05,.4,.95) calc(var(--move) * .55) both}
+@keyframes dial-lap{from{transform:rotate(-45deg);opacity:0}8%{opacity:1}90%{opacity:1}to{transform:rotate(315deg);opacity:0}}
+.dial.is-paused .dial-ring::before,.dial.is-held .dial-ring::before{animation-play-state:paused}
+
+.dial-name{position:absolute;left:0;right:0;top:6.9rem;margin:0;text-align:center;font-size:1.08rem;font-weight:500;letter-spacing:-.01em;color:var(--text);line-height:1.5;min-height:1.5em;pointer-events:none;transition:opacity .18s ease,filter .18s ease}
+.dial-name.is-out{opacity:0;filter:blur(3px)}
+.dial-name.is-new{animation:dial-in .55s var(--ease)}
+@keyframes dial-in{from{opacity:0;translate:0 .4rem;filter:blur(3px)}}
+
+/* the "active card" ring that follows the scroll is icy; only the card the dial is on glows ember */
+.m-on [data-m-focus]::before{background:linear-gradient(150deg,rgba(217,101,117,.12),rgba(225,198,202,.05));border-color:rgba(225,198,202,.32)}
+
+@media (max-width:640px){
+  .dial{--tile:4.5rem;--step:5.9rem;--y1:4.2rem;--y2:4.7rem}
+  .dial-track{height:9rem}
+  .dial-tile{border-radius:1.4rem}
+  .dial-name{top:5.9rem;font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .dial-tile{transition:none}
+  .dial-name,.dial-name.is-new{animation:none;transition:none}
+  .dial-tile[data-ad="0"] .dial-ring::before{animation:none;transform:rotate(-45deg)}
+}
+
+
+/* ---------- platforms: two rows of brand cards looping in opposite directions ---------- */
+.plats{padding-top:0}
+.plats .section-head{margin-inline:auto;text-align:center}
+.plats .section-head h2,.plats .section-head p{margin-inline:auto}
+.plat-lane{position:relative;overflow-x:auto;padding:2rem max(1.25rem,calc((100% - 72rem) / 2)) 2.6rem;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000000 10%,#000000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000000 10%,#000000 90%,transparent)}
+.plat-lane::-webkit-scrollbar{display:none}
+.plat-lane.is-run{overflow:hidden;padding-inline:0}
+.plat-track{display:flex;gap:1rem;width:max-content}
+.plat-rows{display:grid;gap:1rem}
+.plat-row{display:flex;width:max-content;animation:plat-loop var(--p-md,60s) linear infinite;animation-play-state:paused}
+.plat-row.is-rev{animation-direction:reverse}
+.plat-rows.is-live .plat-row{animation-play-state:running;will-change:transform}
+.plat-rows.is-held .plat-row{animation-play-state:paused}
+@media (hover:hover){.plat-rows:hover .plat-row{animation-play-state:paused}}
+@keyframes plat-loop{to{transform:translate3d(-50%,0,0)}}
+.plat-row .plat{margin-right:1rem;transition:transform .35s var(--ease,ease),border-color .35s,box-shadow .35s}
+@media (hover:hover){.plat-row .plat:hover{--f:1;transform:scale(1.04)}}
+.plat{--b:#ffffff;--f:.62;flex:none;width:14.5rem;padding:1.4rem 1.4rem 1.5rem;border-radius:1.7rem;
+  border:1px solid color-mix(in srgb,var(--b) calc(12% + var(--f) * 38%),rgba(225,198,202,.1));
+  background:radial-gradient(120% 85% at 50% 0%,color-mix(in srgb,var(--b) calc(var(--f) * 24%),transparent),transparent 72%),#170f10;
+  box-shadow:0 1.6rem 2.8rem -1.6rem color-mix(in srgb,var(--b) calc(var(--f) * 75%),transparent);
+  transform:scale(calc(.88 + var(--f) * .16));opacity:calc(.5 + var(--f) * .5)}
+.plat img{display:block;width:3.4rem;height:3.4rem;margin-bottom:1.05rem;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 .55rem 1rem color-mix(in srgb,var(--b) calc(var(--f) * 70%),transparent))}
+.plat img.rim{border-radius:22%;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.plat h3{margin:0 0 .3rem;font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.plat p{margin:0;color:var(--text-2);font-size:var(--fs-sm);line-height:1.5}
+@media (max-width:640px){.plat{width:12.6rem;padding:1.2rem 1.2rem 1.3rem}.plat img{width:3rem;height:3rem}}
+.feats{padding-bottom:var(--sp-5)}

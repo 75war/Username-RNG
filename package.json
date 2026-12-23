@@ -1,0 +1,9 @@
+{
+  "name": "username-rng",
+  "version": "1.0.0",
+  "description": "A browser RNG game: roll rare usernames, trade them and climb the leaderboards.",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
